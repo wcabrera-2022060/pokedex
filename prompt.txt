@@ -1,0 +1,72 @@
+Aquí tienes el prompt completo y unificado, listo para usar de una sola vez:
+Desarrollo de una Pokédex utilizando PokéAPI v2
+Objetivo del proyecto
+Desarrolla una aplicación web tipo Pokédex utilizando la PokéAPI v2.
+La aplicación debe consumir la API oficial disponible en:
+https://pokeapi.co/docs/v2
+El objetivo es crear una interfaz donde el usuario pueda visualizar un listado de Pokémon, navegar entre páginas, buscar por nombre, filtrar por tipo/generación, ordenar los resultados, y consultar la información detallada de cada Pokémon seleccionado.
+
+Endpoints principales
+Listado de Pokémon
+Utiliza el endpoint GET /pokemon, con paginación mediante limit (cantidad por página) y offset (posición inicial).
+Ejemplo:GET /pokemon?limit=20&offset=0
+La respuesta contiene count, next, previous y results. Dentro de results únicamente se obtiene el nombre del Pokémon y una URL con la información correspondiente. Debido a esto, se debe realizar una segunda petición por cada elemento usando esa URL para obtener id, imagen y tipos.
+Información detallada de un Pokémon
+Utiliza GET /pokemon/{id o nombre}. La consulta puede realizarse tanto por ID como por nombre. Cuando el usuario seleccione un Pokémon desde el listado, la aplicación debe navegar a una pantalla de detalle y realizar nuevamente una petición a este endpoint usando el identificador seleccionado. No se debe reutilizar únicamente la información cargada en el listado.
+Búsqueda por nombre
+Utiliza GET /pokemon/{nombre}. Mientras el usuario escribe, no se debe consultar la API en cada tecla: usar debounce por ejemplo 400ms tras dejar de escribir. Si se encuentra el Pokémon, mostrar esa tarjeta como resultado. Si no se encuentra, mostrar un mensaje de "Pokémon no encontrado" sin romper el listado. Al limpiar el campo de búsqueda, debe volver a mostrarse el listado paginado normal.
+Filtro por tipo
+Utiliza GET /type/{nombre} para obtener todos los Pokémon de un tipo específico (ej. fire, water, grass). Al seleccionar un tipo, el listado debe mostrar solo Pokémon de ese tipo, respetando la paginación sobre el resultado filtrado. Debe existir una opción "Todos los tipos" para volver al listado general.
+Ordenamiento
+Un <select> para ordenar el listado visible por ID (ascendente/descendente) o nombre (A-Z/Z-A), aplicado sobre los datos ya obtenidos en la página actual, sin requerir nuevas peticiones.
+
+Funcionalidades requeridas
+Listado de Pokémon
+Consumir GET /pokemon con paginación (limit, offset).
+Mostrar como mínimo en cada tarjeta: imagen, nombre, tipos.
+Controles de paginación para cambiar entre páginas.
+Barra de búsqueda por nombre con debounce.
+Panel de filtros por tipo.
+Selector de ordenamiento (ID o nombre asc/desc).
+Los filtros, la búsqueda y el ordenamiento deben coexistir con la paginación sin romperla; si combinarlos todos simultáneamente no es viable, priorizar que cada uno funcione correctamente de forma individual.
+Detalle de Pokémon
+Al seleccionar un Pokémon desde el listado, debe abrirse una pantalla de detalle que realice una nueva consulta a la API sin reutilizar datos del listado y muestre como mínimo:
+Nombre
+ID
+Imagen
+Altura
+Peso
+Tipos
+Habilidades
+
+Restricciones técnicas
+El proyecto debe desarrollarse utilizando únicamente:
+
+HTML5
+CSS3
+JavaScript puro (Vanilla JavaScript)
+Bootstrap para el diseño responsive
+No utilizar frameworks ni librerías de JavaScript.
+
+Estructura del proyecto
+/
+│
+├── index.html
+├── detail.html
+├── api.js
+├── app.js
+└── README.md
+
+api.js
+Debe contener únicamente la lógica relacionada con el consumo de la PokéAPI (incluyendo listado, detalle, búsqueda por nombre y filtro por tipo). No debe incluir manipulación del DOM ni código relacionado con la interfaz.
+
+app.js
+Debe contener la lógica principal de la aplicación: manipulación del DOM, carga del listado, carga del detalle, manejo de paginación, búsqueda, filtros, ordenamiento y navegación entre páginas.
+
+Entregable final
+Al finalizar el desarrollo, genera un archivo README.md que documente el proyecto completo:
+Descripción del proyecto
+Tecnologías utilizadas
+Estructura del proyecto
+Instrucciones para ejecutar la aplicación
+Funcionalidades implementadas

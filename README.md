@@ -1,5 +1,7 @@
 # Pokédex — PokéAPI v2
 
+> 📌 Este proyecto fue creado a partir de un único prompt. La conversación que lo evidencia se encuentra aquí: [Conversación de evidencia](https://claude.ai/share/3cf8985e-dfe8-4c13-af5f-7bc63bca1f24). Cuando la conversación no muestra los archivos generados, también se adjunta una evidencia en formato PDF: [Documento PDF de evidencia](./screencapture-claude-ai-chat-f4b36137-dd16-4340-beea-e28db783cfb9-2026-07-17-18_51_42.pdf). Además, el prompt utilizado está guardado en [prompt.txt](./prompt.txt).
+
 Aplicación web tipo Pokédex que consume la [PokéAPI v2](https://pokeapi.co/docs/v2) para
 mostrar un listado navegable de Pokémon, con búsqueda por nombre, filtro por tipo,
 ordenamiento y una vista de detalle individual.
