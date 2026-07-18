@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex</title>
+
+  <!-- Bootstrap para diseño responsive -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="pokedex-shell">
+    <header class="shell-header">
+      <span class="light light-main" aria-hidden="true"></span>
+      <span class="light light-red" aria-hidden="true"></span>
+      <span class="light light-yellow" aria-hidden="true"></span>
+      <span class="light light-green" aria-hidden="true"></span>
+      <div>
+        <h1 class="shell-title">POKÉDEX</h1>
+        <p class="shell-subtitle">Datos oficiales vía PokéAPI v2</p>
+      </div>
+    </header>
+
+    <section class="screen">
+      <div class="controls-row">
+        <input
+          type="search"
+          id="searchInput"
+          class="device-input"
+          placeholder="Buscar Pokémon por nombre…"
+          aria-label="Buscar Pokémon por nombre"
+        />
+        <select id="sortSelect" class="device-select" aria-label="Ordenar listado">
+          <option value="id-asc">ID (ascendente)</option>
+          <option value="id-desc">ID (descendente)</option>
+          <option value="name-asc">Nombre (A-Z)</option>
+          <option value="name-desc">Nombre (Z-A)</option>
+        </select>
+      </div>
+
+      <div id="typeChipBar" class="type-chip-bar" aria-label="Filtrar por tipo"></div>
+
+      <div id="pokemonGrid" class="pokemon-grid">
+        <div class="loading-wrap">
+          <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+          <p class="mt-2">Cargando Pokémon…</p>
+        </div>
+      </div>
+
+      <nav id="pager" class="pager" aria-label="Paginación">
+        <button id="prevBtn" class="pager-btn" type="button">◀ ANTERIOR</button>
+        <span id="pagerLabel" class="pager-label">Página 1 / 1</span>
+        <button id="nextBtn" class="pager-btn" type="button">SIGUIENTE ▶</button>
+      </nav>
+    </section>
+
+    <div class="shell-footer" aria-hidden="true">
+      <span class="grille-line"></span><span class="grille-line"></span><span class="grille-line"></span>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
